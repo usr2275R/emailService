@@ -13,6 +13,8 @@ public enum EmailTemplate {
     NOTIFICATION("notification", v -> "Notification"),
     TICKET_CREATED("ticket/ticket-created", v -> "Ticket created: " + v.getOrDefault("ticketId", "")),
     TICKET_ASSIGNED("ticket/ticket-assigned", v -> "Ticket assigned: " + v.getOrDefault("ticketId", "")),
+    USER_CREATED("ticket/user-created",
+            v -> "Welcome to Ticket Manager, " + v.getOrDefault("userName", "")),
     TICKET_APPROVAL("ticket/ticket-approval", v -> "Approval needed: " + v.getOrDefault("ticketId", "")),
     TICKET_REJECTED("ticket/ticket-rejected", v -> "Ticket rejected: " + v.getOrDefault("ticketId", "")),
     TICKET_RESOLVED("ticket/ticket-resolved", v -> "Ticket resolved: " + v.getOrDefault("ticketId", "")),

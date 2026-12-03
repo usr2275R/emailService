@@ -60,6 +60,40 @@ app:
     sendgrid-api-key: ${SENDGRID_API_KEY:}
     admin-alert-to: uday2275@zohomail.in
     alert-from: chandru4809@gmail.com
+
+    default-app: ticket-manager
+    apps:
+      ticket-manager:
+        display-name: Ticket Manager
+        tagline: SERVICE DESK
+        from: ${TM_EMAIL_FROM:${MAIL_USERNAME}}
+        from-name: Ticket Manager
+        reply-to: ${TM_REPLY_TO:}
+        base-url: ${TM_BASE_URL:http://localhost:5173}
+        logo-url: ${TM_LOGO_URL:}
+        primary-color: "#2f3e9e"
+        allowed-hosts:
+            - localhost
+            - tickets.yourdomain.com
+        template-prefixes:
+            - ticket/
+        rate-limit-per-minute: 120
+
+#      app-two:
+#        display-name: App Two
+#        tagline: CUSTOMER PORTAL
+#        from: ${APP2_EMAIL_FROM:${MAIL_USERNAME}}
+#        from-name: App Two
+#        reply-to: ${APP2_REPLY_TO:}
+#        base-url: ${APP2_BASE_URL:https://apptwo.example.com}
+#        logo-url: ${APP2_LOGO_URL:}
+#        primary-color: "#0f766e"
+#        allowed-hosts:
+#            - apptwo.example.com
+#        template-prefixes:
+#            - apptwo/
+#        rate-limit-per-minute: 60
+
   security:
     api-keys:
       order-service: ${API_KEY_ORDER_SERVICE:f74a235c9d404d71864ac271b327b4bc667dcc054cc141ff90748e7ea57ce15a}

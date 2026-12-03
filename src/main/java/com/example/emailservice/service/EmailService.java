@@ -84,6 +84,7 @@ public class EmailService {
             }
 
             context.setVariable("subject", subject);
+
             if (!context.containsVariable("title")) {
                 context.setVariable("title", subject);
             }
