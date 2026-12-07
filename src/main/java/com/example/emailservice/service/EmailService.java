@@ -59,9 +59,8 @@ public class EmailService {
             DateTimeFormatter.ofPattern("dd MMM yyyy, HH:mm z");
 
     public record PreparedEmail(String subject, String body, boolean html,
-                                EmailProviderType provider) {}          // NEW
+                                EmailProviderType provider) {}
 
-    // NEW: template + provider logic moved out of submit()
     public PreparedEmail prepare(EmailRequest emailRequest) {
         String body = emailRequest.body();
         String subject = emailRequest.subject();
@@ -101,7 +100,7 @@ public class EmailService {
         return new PreparedEmail(subject, body, html, chosen);
     }
 
-    // just after prepare
+
     public void fill(EmailRecord r, EmailRequest req, PreparedEmail p) {
         r.setToAddress(join(req.to()));
         r.setCcAddress(join(req.cc()));
@@ -112,7 +111,7 @@ public class EmailService {
         r.setProvider(p.provider().name().toLowerCase());
     }
 
-    // two submit Eventsubmit 1st
+
     public EmailResponse submit(EmailRequest emailRequest, String clientId) {
         PreparedEmail p = prepare(emailRequest);
         EmailRecord emailRecord = new EmailRecord();

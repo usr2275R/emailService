@@ -28,7 +28,7 @@ public class TraceIdFilter extends OncePerRequestFilter {
             traceId = UUID.randomUUID().toString().replace("-", "");
         }
         MDC.put(TRACE_ID, traceId);
-        req.setAttribute(TRACE_ID, traceId);   // lets the 401 handler read it reliably
+        req.setAttribute(TRACE_ID, traceId);
         res.setHeader(HEADER, traceId);
         try {
             chain.doFilter(req, res);

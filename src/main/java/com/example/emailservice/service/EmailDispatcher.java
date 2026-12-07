@@ -21,13 +21,13 @@ public class EmailDispatcher {
     private final EmailRecordRepositary emailRecordRepositary;
     private final AppProperties appProperties;
 
-    // Id-based entry: which does the usual or previous flow
+
     public void dispatch(Long emailId) {
         EmailRecord r = emailRecordRepositary.findById(emailId).orElse(null);
         if (r != null) dispatch(r);
     }
 
-    // Record-based entry: does the real work here is the status checker means prevents sending same email twicw
+
     public void dispatch(EmailRecord emailRecord) {
         if (emailRecord.getEmailStatus() == EmailStatus.SENT) return;
 
@@ -51,13 +51,14 @@ public class EmailDispatcher {
             throw e instanceof RuntimeException re ? re : new RuntimeException(e);
         }
 
-        // The email is already out. if email is send it comes straight here
+
         try {
             emailRecord.setEmailStatus(EmailStatus.SENT);
             emailRecord.setSentAt(Instant.now());
             emailRecord.setLastError(null);
             emailRecordRepositary.save(emailRecord);
-            log.info("Email {} sent to {}", emailRecord.getId(), emailRecord.getToAddress());
+            log.info("Email {} for {} sent to {}", emailRecord.getId(),emailRecord.getRequestId(), emailRecord.getToAddress());
+
         } catch (Exception e) {
             log.error("Email {} was SENT but marking it SENT failed", emailRecord.getId(), e);
         }

@@ -27,17 +27,17 @@ public class EmailEventConsumer {
 
     private final EmailDispatcher emailDispatcher;
     private final EmailService emailService;
-    private final EmailPayloadService emailPayloadService;     // NEW
+    private final EmailPayloadService emailPayloadService;
     private final ObjectMapper objectMapper;
 
-    // REST path: id published by EmailService.submit() the first one
+
     @KafkaListener(topics = KafkaConfig.EMAIL_TOPIC, groupId = "email-service")
     public void onMessage(String emailId) {
         log.info("Received email id {} from Kafka", emailId);
         emailDispatcher.dispatch(Long.valueOf(emailId));
     }
 
-    // Event path: other services request an email the payload one
+
     @KafkaListener(topics = KafkaConfig.EMAIL_REQUEST_TOPIC, groupId = "email-service-requests")
     public void onEmailEvent(String payload) throws JsonProcessingException {
         EmailEvent event = objectMapper.readValue(payload, EmailEvent.class);

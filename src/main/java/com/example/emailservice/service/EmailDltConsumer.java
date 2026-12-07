@@ -25,7 +25,7 @@ public class EmailDltConsumer {
     private final JavaMailSender mailSender;
     private final ObjectMapper objectMapper;
     private final EmailRecordRepositary emailRecordRepositary;
-    public static final String EMAIL_DLT_TOPIC = "email-events-dlt";   // use your real topic name
+    public static final String EMAIL_DLT_TOPIC = "email-events-dlt";
 
 
 
@@ -49,7 +49,7 @@ public class EmailDltConsumer {
             String body = payload == null ? "" : payload.trim();
 
             if (body.matches("\\d+")) {
-                // Payload is just a DB id
+
                 ref = "id " + body;
                 r = emailRecordRepositary.findById(Long.valueOf(body)).orElse(null);
                 if (r != null && r.getEmailStatus() != EmailStatus.SENT) {
@@ -58,7 +58,7 @@ public class EmailDltConsumer {
                     emailRecordRepositary.save(r);
                 }
             } else {
-                // Payload is the full JSON request
+
                 JsonNode req = objectMapper.readTree(body);
                 ref = req.path("subject").asText("(no subject)");
                 recipient = req.path("to").toString();
