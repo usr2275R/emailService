@@ -27,7 +27,7 @@ public class EmailEventConsumer {
 
     private final EmailDispatcher emailDispatcher;
     private final EmailService emailService;
-    private final EmailPayloadService emailPayloadService;     // NEW
+    private final EmailPayloadService emailPayloadService;
     private final ObjectMapper objectMapper;
 
     // REST path: id published by EmailService.submit() the first one
