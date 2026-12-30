@@ -13,16 +13,13 @@
 <th:block th:insert="~{fragments/finflow-email :: greeting}"/>
 <th:block th:insert="~{fragments/finflow-email :: messageBody}"/>
 
-<div style="padding:0 24px;font-family:Arial,sans-serif;font-size:14px;line-height:1.7;">
+<div style="padding:0;font-family:Arial,sans-serif;font-size:14px;line-height:1.7;">
     <p>Ticket #: <strong th:text="${ticketNumber}">number</strong></p>
     <p>Subject: <strong th:text="${ticketTitle}">subject</strong></p>
     <p>Commented by: <strong th:text="${actorName}">name</strong></p>
     <p th:if="${priority != null and !priority.isEmpty()}">Priority: <strong th:text="${priority}">priority</strong></p>
     <p th:if="${status != null and !status.isEmpty()}">Status: <strong th:text="${status}">status</strong></p>
-    <p th:if="${detailHtml != null and !detailHtml.isEmpty()}">
-        Comment:<br/>
-        <span style="white-space:pre-line;" th:text="${detailHtml}">comment</span>
-    </p>
+    <p>Comment: <strong style="white-space:pre-line;" th:text="${commentText}">comment</strong></p>
 </div>
 
 <th:block th:insert="~{fragments/finflow-email :: ctaButton}"/>

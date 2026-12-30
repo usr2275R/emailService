@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org" lang="en">
 <head>
+    <meta charset="UTF-8"/>
     <title th:text="${subject} ?: 'Ticket Status Updated'">Ticket Status Updated</title>
 </head>
 <body>
@@ -10,9 +11,17 @@
 <th:block th:insert="~{fragments/finflow-email :: notificationTitle}"/>
 <th:block th:insert="~{fragments/finflow-email :: greeting}"/>
 <th:block th:insert="~{fragments/finflow-email :: messageBody}"/>
-<th:block th:insert="~{fragments/finflow-email :: ticketDetails}"/>
 
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"
+       style="font-family:Arial,sans-serif;font-size:14px;">
+    <tr>
+        <td style="padding:6px 0;color:#6b7280;">Ticket #</td>
+        <td style="padding:6px 0;" th:text="${ticketNumber}">number</td>
+    </tr>
+    <tr>
+        <td style="padding:6px 0;color:#6b7280;">Organization</td>
+        <td style="padding:6px 0;" th:text="${tenantName}">organization</td>
+    </tr>
     <tr>
         <td style="padding:6px 0;color:#6b7280;">Previous status</td>
         <td style="padding:6px 0;" th:text="${oldStatus}">In Progress</td>
@@ -21,11 +30,15 @@
         <td style="padding:6px 0;color:#6b7280;">New status</td>
         <td style="padding:6px 0;" th:text="${newStatus}">Resolved</td>
     </tr>
+    <tr>
+        <td style="padding:6px 0;color:#6b7280;">Changed by</td>
+        <td style="padding:6px 0;" th:text="${actorName}">name</td>
+    </tr>
 </table>
 
-<div th:if="${resolutionComment != null}">
+<div th:if="${resolutionComment != null and !resolutionComment.isEmpty()}">
     <p><strong>Resolution:</strong></p>
-    <p th:text="${resolutionComment}">Resolution comment</p>
+    <p style="white-space:pre-line;" th:text="${resolutionComment}">Resolution comment</p>
 </div>
 
 <div th:if="${newStatus == 'Resolved'}">
@@ -37,7 +50,6 @@
     <strong>Ticket closed:</strong> this ticket can no longer be modified.
 </div>
 
-<th:block th:insert="~{fragments/finflow-email :: reasonBlock}"/>
 <th:block th:insert="~{fragments/finflow-email :: ctaButton}"/>
 <th:block th:insert="~{fragments/finflow-email :: pageShellEnd}"/>
 
