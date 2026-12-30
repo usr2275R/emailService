@@ -3,20 +3,31 @@
 <head>
     <meta charset="UTF-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <title th:text="${subject} ?: 'Ticket Assigned'">Ticket Assigned</title>
+    <title th:text="${subject} ?: 'Consultant Assigned'">Consultant Assigned</title>
 </head>
 <body style="margin:0;padding:0;background-color:#edf2f7;">
 
-<th:block
-        th:insert="~{fragments/finflow-email :: preheader(${preheader} ?: 'A ticket has been assigned to you')}"/>
 <th:block th:insert="~{fragments/finflow-email :: pageShellStart}"/>
 <th:block th:insert="~{fragments/finflow-email :: notificationTitle}"/>
 <th:block th:insert="~{fragments/finflow-email :: greeting}"/>
 
-<th:block th:insert="~{fragments/finflow-email :: messageBody}"/>
-<th:block th:insert="~{fragments/finflow-email :: ticketDetails}"/>
+<div style="padding:0 24px;font-family:Arial,sans-serif;font-size:14px;line-height:1.7;">
+    <p><strong th:text="${actorName} ?: 'System'">name</strong> assigned a consultant on this ticket.</p>
+    <p>
+        <strong>Organization:</strong> <span th:text="${tenantName}">organization</span><br/>
+        <strong>Ticket #:</strong> <span th:text="${ticketNumber}">number</span><br/>
+        <strong>Subject:</strong> <span th:text="${ticketTitle}">subject</span><br/>
+        <strong>Consultant:</strong> <span th:text="${assigneeName}">consultant</span><br/>
+        <th:block th:if="${role != null and !role.isEmpty()}">
+            <strong>Role:</strong> <span th:text="${role}">role</span><br/>
+        </th:block>
+        <strong>Assigned by:</strong> <span th:text="${actorName} ?: 'System'">name</span><br/>
+        <th:block th:if="${reason != null and !reason.isEmpty()}">
+            <strong>Reason:</strong> <span th:text="${reason}">reason</span>
+        </th:block>
+    </p>
+</div>
 
-<th:block th:insert="~{fragments/finflow-email :: reasonBlock}"/>
 <th:block th:insert="~{fragments/finflow-email :: ctaButton}"/>
 <th:block th:insert="~{fragments/finflow-email :: pageShellEnd}"/>
 

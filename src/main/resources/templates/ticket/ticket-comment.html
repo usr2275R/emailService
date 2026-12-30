@@ -5,18 +5,26 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <title th:text="${subject} ?: 'Ticket Comment'">Ticket Comment</title>
 </head>
-<body style="margin:0;padding:0;background-color:#c1d0de;">
+<body style="margin:0;padding:0;background-color:#edf2f7;">
 
-<th:block
-        th:insert="~{fragments/finflow-email :: preheader(${preheader} ?: 'A new ticket Comment has been added to you')}"/>
+<th:block th:insert="~{fragments/finflow-email :: preheader(${preheader} ?: 'A new comment was added to your ticket')}"/>
 <th:block th:insert="~{fragments/finflow-email :: pageShellStart}"/>
 <th:block th:insert="~{fragments/finflow-email :: notificationTitle}"/>
 <th:block th:insert="~{fragments/finflow-email :: greeting}"/>
-
 <th:block th:insert="~{fragments/finflow-email :: messageBody}"/>
-<th:block th:insert="~{fragments/finflow-email :: ticketDetails}"/>
 
-<th:block th:insert="~{fragments/finflow-email :: reasonBlock}"/>
+<div style="padding:0 24px;font-family:Arial,sans-serif;font-size:14px;line-height:1.7;">
+    <p>Ticket #: <strong th:text="${ticketNumber}">number</strong></p>
+    <p>Subject: <strong th:text="${ticketTitle}">subject</strong></p>
+    <p>Commented by: <strong th:text="${actorName}">name</strong></p>
+    <p th:if="${priority != null and !priority.isEmpty()}">Priority: <strong th:text="${priority}">priority</strong></p>
+    <p th:if="${status != null and !status.isEmpty()}">Status: <strong th:text="${status}">status</strong></p>
+    <p th:if="${detailHtml != null and !detailHtml.isEmpty()}">
+        Comment:<br/>
+        <span style="white-space:pre-line;" th:text="${detailHtml}">comment</span>
+    </p>
+</div>
+
 <th:block th:insert="~{fragments/finflow-email :: ctaButton}"/>
 <th:block th:insert="~{fragments/finflow-email :: pageShellEnd}"/>
 

@@ -3,18 +3,28 @@
 <head>
     <meta charset="UTF-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <title th:text="${subject} ?: 'Ticket Created'">Ticket Created</title>
+    <title th:text="${subject} ?: 'New Ticket'">New Ticket</title>
 </head>
 <body style="margin:0;padding:0;background-color:#edf2f7;">
 
 <th:block
-        th:insert="~{fragments/finflow-email :: preheader(${preheader} ?: 'Your ticket has been created successfully')}"/>
+        th:insert="~{fragments/finflow-email :: preheader(${preheader} ?: 'A new ticket has been logged')}"/>
 <th:block th:insert="~{fragments/finflow-email :: pageShellStart}"/>
 <th:block th:insert="~{fragments/finflow-email :: notificationTitle}"/>
 <th:block th:insert="~{fragments/finflow-email :: greeting}"/>
 
 <th:block th:insert="~{fragments/finflow-email :: messageBody}"/>
 <th:block th:insert="~{fragments/finflow-email :: ticketDetails}"/>
+
+<div th:if="${actorName != null}" style="padding:0 24px;font-family:Arial,sans-serif;font-size:14px;">
+    <p>Raised by: <strong th:text="${actorName}">User</strong></p>
+    <p>Organization: <strong th:text="${tenantName}">Tenant</strong></p>
+    <p>Ticket #: <strong th:text="${ticketNumber}">ticketNumber</strong></p>
+    <p>Subject: <strong th:text="${ticketTitle}">subject</strong></p>
+    <p>Description: <strong th:text="${reason}">description</strong></p>
+    <p>Category: <strong th:text="${category}">category</strong></p>
+
+</div>
 
 <th:block th:insert="~{fragments/finflow-email :: reasonBlock}"/>
 <th:block th:insert="~{fragments/finflow-email :: ctaButton}"/>

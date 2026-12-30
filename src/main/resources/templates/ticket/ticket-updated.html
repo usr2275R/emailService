@@ -1,22 +1,42 @@
-
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org" lang="en">
 <head>
     <meta charset="UTF-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <title th:text="${subject} ?: 'Ticket Status Updated'">Ticket Status Updated</title>
+    <title th:text="${subject} ?: 'Ticket Updated'">Ticket Updated</title>
 </head>
 <body style="margin:0;padding:0;background-color:#edf2f7;">
 
-<th:block th:insert="~{fragments/finflow-email :: preheader(${preheader} ?: 'Your ticket status has changed')}"/>
 <th:block th:insert="~{fragments/finflow-email :: pageShellStart}"/>
 <th:block th:insert="~{fragments/finflow-email :: notificationTitle}"/>
 <th:block th:insert="~{fragments/finflow-email :: greeting}"/>
 
-<th:block th:insert="~{fragments/finflow-email :: messageBody}"/>
-<th:block th:insert="~{fragments/finflow-email :: ticketDetails}"/>
+<div th:with="isAssignment=${detailHtml == null or detailHtml.isEmpty()}"
+     style="padding:0 24px;font-family:Arial,sans-serif;font-size:14px;line-height:1.7;">
 
-<th:block th:insert="~{fragments/finflow-email :: reasonBlock}"/>
+    <p th:if="${isAssignment}">The assignment of a ticket has been updated by
+        <strong th:text="${updatedBy}">name</strong>.</p>
+    <p th:unless="${isAssignment}">Ticket updated by
+        <strong th:text="${updatedBy}">name</strong>.</p>
+
+    <p>
+        <strong>Organization:</strong> <span th:text="${tenantName}">organization</span><br/>
+        <strong>Ticket #:</strong> <span th:text="${ticketNumber}">number</span><br/>
+        <strong>Subject:</strong> <span th:text="${ticketTitle}">subject</span>
+    </p>
+
+    <hr style="border:0;border-top:1px solid #cbd5e0;"/>
+
+    <p th:if="${assigneeName != null and !assigneeName.isEmpty()}">
+        <strong th:text="${isAssignment} ? 'New Assignee:' : 'Assignee:'">Assignee:</strong>
+        <span th:text="${assigneeName}">name</span>
+    </p>
+    <p th:if="${reason != null and !reason.isEmpty()}">
+        <strong th:text="${isAssignment} ? 'Reassignment Reason:' : 'Reason:'">Reason:</strong><br/>
+        <span th:text="${reason}">reason</span>
+    </p>
+</div>
+
 <th:block th:insert="~{fragments/finflow-email :: ctaButton}"/>
 <th:block th:insert="~{fragments/finflow-email :: pageShellEnd}"/>
 
