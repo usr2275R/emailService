@@ -11,6 +11,7 @@ import com.example.emailservice.model.EmailRecord;
 import com.example.emailservice.model.EmailStatus;
 import com.example.emailservice.repositary.EmailRecordRepositary;
 import com.example.emailservice.templates.EmailTemplate;
+import lombok.Data;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.slf4j.MDC;
@@ -27,6 +28,7 @@ import java.util.Map;
 
 @Service
 @Slf4j
+@Data
 @RequiredArgsConstructor
 public class EmailService {
 
