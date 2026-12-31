@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Consultant Assigned</title>
+</head>
+<body style="margin:0;padding:24px 12px;background:#f4f4f5;font-family:Arial,sans-serif;font-size:14px;color:#222;">
+<div style="max-width:600px;margin:0 auto;background:#fff;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,0.15);">
+    <div style="padding:24px 26px;border-bottom:1px solid #e5e7eb;font-size:22px;font-weight:bold;color:#333;">
+        Consultant Assigned - <span th:text="${ticketNumber}">number</span>
+    </div>
+    <div style="padding:20px 26px 26px;">
+        <p>Hello <span th:text="${name}">User</span>,</p>
+        <p><strong th:text="${assignedBy}">name</strong> assigned a consultant on this ticket.</p>
+        <div style="background:#f9f9f9;border-left:4px solid #667eea;padding:12px 16px;margin:16px 0;line-height:1.7;">
+            <div><strong>Organization:</strong> <span th:text="${organization}">org</span></div>
+            <div><strong>Ticket #:</strong> <span style="font-family:monospace;" th:text="${ticketNumber}">number</span></div>
+            <div><strong>Subject:</strong> <span th:text="${ticketTitle}">subject</span></div>
+            <div><strong>Consultant:</strong> <span th:text="${consultantName}">consultant</span></div>
+            <div><strong>Role:</strong> <span th:text="${role}">role</span></div>
+            <div><strong>Assigned by:</strong> <span th:text="${assignedBy}">name</span></div>
+            <div th:unless="${#strings.isEmpty(reason)}"><strong>Reason:</strong> <span th:text="${reason}">reason</span></div>
+        </div>
+        <a th:href="${ticketLink}" style="display:inline-block;padding:10px 24px;background:#667eea;color:#fff;text-decoration:none;border-radius:6px;">View Ticket</a>
+    </div>
+</div>
+</body>
+</html>
