@@ -1,14 +1,29 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
-<head><meta charset="UTF-8">
-    <title>welcome</title>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Welcome</title>
 </head>
-<body style="font-family: Arial, sans-serif; color: #222; max-width: 600px; margin: auto;">
-<h2>Welcome, <span th:text="${name}">there</span>!</h2>
-<p>Thanks for joining <strong th:text="${company} ?: 'us'">our platform</strong>.</p>
-<p th:if="${activationLink != null}">
-    Please <a th:href="${activationLink}">activate your account</a> to get started.
-</p>
-<p style="color:#777; font-size: 12px;">If you didn't sign up, you can ignore this email.</p>
+<body style="margin:0;padding:24px 12px;background-color:#f4f4f5;font-family:Arial,sans-serif;font-size:14px;line-height:1.6;color:#222222;">
+<div style="max-width:600px;margin:0 auto;background:#ffffff;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,0.15);">
+
+    <div style="padding:24px 26px;border-bottom:1px solid #e5e7eb;font-size:22px;font-weight:bold;color:#333333;">
+        Welcome
+    </div>
+
+    <div style="padding:20px 26px 26px;">
+        <p>Hello <strong th:text="${name} ?: 'there'">there</strong>,</p>
+        <p>Thanks for joining <strong th:text="${company} ?: 'our platform'">our platform</strong>.</p>
+
+        <th:block th:unless="${#strings.isEmpty(activationLink)}">
+            <p>Please activate your account to get started.</p>
+            <a th:href="${activationLink}"
+               style="display:inline-block;padding:10px 24px;background:#667eea;color:#ffffff;text-decoration:none;border-radius:6px;">Activate account</a>
+        </th:block>
+
+        <p style="margin-top:22px;color:#6b7280;font-size:12px;">If you didn't sign up, you can ignore this email.</p>
+    </div>
+</div>
 </body>
 </html>

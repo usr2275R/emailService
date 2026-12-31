@@ -23,7 +23,9 @@ public enum EmailTemplate {
     TICKET_STATUS_CHANGED("ticket/ticket-status-changed", v -> "Status changed: " + v.getOrDefault("ticketId", "")),
     TICKET_UPDATED("ticket/ticket-updated", v -> "Ticket updated"),
     NOTIFICATION_EMAIL_FULL("notification-email-full",
-                            v -> String.valueOf(v.getOrDefault("subject", "Notification")));
+                            v -> String.valueOf(v.getOrDefault("subject", "Notification"))),
+    CONSULTANT_ASSIGNED("ticket/consultant-assigned",
+            v -> "Consultant assigned: " + v.getOrDefault("ticketId", ""));
 
     private final String key;
     private final Function<Map<String, Object>, String> subject;

@@ -5,19 +5,24 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <title th:text="${subject} ?: 'Ticket Resolved'">Ticket Resolved</title>
 </head>
-<body style="margin:0;padding:0;background-color:#edf2f7;">
+<body style="margin:0;padding:24px 12px;background-color:#f4f4f5;font-family:Arial,sans-serif;font-size:14px;line-height:1.6;color:#222222;">
+<div style="max-width:600px;margin:0 auto;background:#ffffff;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,0.15);">
 
-<th:block th:insert="~{fragments/finflow-email :: preheader(${preheader} ?: 'Your ticket has been resolved')}"/>
-<th:block th:insert="~{fragments/finflow-email :: pageShellStart}"/>
-<th:block th:insert="~{fragments/finflow-email :: notificationTitle}"/>
-<th:block th:insert="~{fragments/finflow-email :: greeting}"/>
+    <div style="padding:24px 26px;border-bottom:1px solid #e5e7eb;font-size:22px;font-weight:bold;color:#333333;">
+        Ticket Resolved - <span th:text="${ticketNumber}">number</span>
+    </div>
 
-<th:block th:insert="~{fragments/finflow-email :: messageBody}"/>
-<th:block th:insert="~{fragments/finflow-email :: ticketDetails}"/>
+    <div style="padding:20px 26px 26px;">
+        <th:block th:insert="~{fragments/finflow-email :: greeting}"/>
+        <th:block th:insert="~{fragments/finflow-email :: messageBody}"/>
 
-<th:block th:insert="~{fragments/finflow-email :: reasonBlock}"/>
-<th:block th:insert="~{fragments/finflow-email :: ctaButton}"/>
-<th:block th:insert="~{fragments/finflow-email :: pageShellEnd}"/>
+        <div style="margin:18px 0;padding:14px 16px;background:#f9f9f9;border-left:4px solid #667eea;">
+            <div th:unless="${#strings.isEmpty(tenantName)}"><strong>Organization:</strong> <span th:text="${tenantName}">organization</span></div>
+            <div><strong>Ticket #:</strong> <span th:text="${ticketNumber}">number</span></div>
+            <div th:unless="${#strings.isEmpty(ticketTitle)}"><strong>Subject:</strong> <span th:text="${ticketTitle}">subject</span></div>
+            <div th:unless="${#strings.isEmpty(status)}"><strong>Status:</strong> <span th:text="${status}">status</span></div>
+            <div th:unless="${#strings.isEmpty(actorName)}"><strong>Resolved by:</strong> <span th:text="${actorName}">name</span></div>
+            <div th:unless="${#strings.isEmpty(reason)}"><strong>Resolution:</strong> <span style="white-space:pre-line;" th:text="${reason}">resolution</span></div>
+        </div>
 
-</body>
-</html>
+        <p><strong>Reopen policy:</strong> you can reopen this

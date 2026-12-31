@@ -1,17 +1,22 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org" lang="en">
 <head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <title th:text="${title} ?: 'Notification'">Notification</title>
 </head>
-<body>
+<body style="margin:0;padding:24px 12px;background-color:#f4f4f5;font-family:Arial,sans-serif;font-size:14px;line-height:1.6;color:#222222;">
+<div style="max-width:600px;margin:0 auto;background:#ffffff;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,0.15);">
 
-<th:block th:insert="~{fragments/finflow-email :: preheader(${preheader ?: title ?: 'Notification'})}"/>
-<th:block th:insert="~{fragments/finflow-email :: pageShellStart}"/>
-<th:block th:insert="~{fragments/finflow-email :: notificationTitle}"/>
-<th:block th:insert="~{fragments/finflow-email :: greeting}"/>
-<th:block th:insert="~{fragments/finflow-email :: messageBody}"/>
-<th:block th:insert="~{fragments/finflow-email :: ctaButton}"/>
-<th:block th:insert="~{fragments/finflow-email :: pageShellEnd}"/>
+    <div style="padding:24px 26px;border-bottom:1px solid #e5e7eb;font-size:22px;font-weight:bold;color:#333333;">
+        <span th:text="${title} ?: 'Notification'">Notification</span>
+    </div>
 
+    <div style="padding:20px 26px 26px;">
+        <th:block th:insert="~{fragments/finflow-email :: greeting}"/>
+        <th:block th:insert="~{fragments/finflow-email :: messageBody}"/>
+        <th:block th:insert="~{fragments/finflow-email :: ctaButton}"/>
+    </div>
+</div>
 </body>
 </html>

@@ -1,172 +1,46 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org" lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="x-apple-disable-message-reformatting">
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <title th:text="${title} ?: ${subject}">Notification</title>
 </head>
-<body style="margin:0;padding:0;background-color:#f4f6f8;font-family:Arial,Helvetica,sans-serif;color:#1f2937;">
+<body style="margin:0;padding:24px 12px;background-color:#f4f4f5;font-family:Arial,sans-serif;font-size:14px;line-height:1.6;color:#222222;">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;" th:text="${message} ?: ${subject}">Preview</div>
+<div style="max-width:600px;margin:0 auto;background:#ffffff;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,0.15);">
 
-<!-- Hidden preheader (shows in inbox preview) -->
-<div style="display:none;max-height:0;overflow:hidden;opacity:0;"
-     th:text="${message} ?: ${subject}">Notification preview</div>
+    <div style="padding:24px 26px;border-bottom:1px solid #e5e7eb;font-size:22px;font-weight:bold;color:#333333;"
+         th:text="${title} ?: ${subject}">Notification</div>
 
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"
-       style="background-color:#f4f6f8;padding:24px 0;">
-    <tr>
-        <td align="center">
+    <div style="padding:20px 26px 26px;">
+        <p th:unless="${#strings.isEmpty(message)}" th:text="${message}">Message</p>
+        <p th:if="${!#strings.isEmpty(customMessage) and customMessage != message}" th:text="${customMessage}">Custom message</p>
+        <p th:if="${!#strings.isEmpty(messageBody) and messageBody != message and messageBody != customMessage}" th:text="${messageBody}">Message body</p>
 
-            <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0"
-                   style="max-width:600px;width:100%;background-color:#ffffff;border-radius:8px;overflow:hidden;border:1px solid #e5e7eb;">
+        <div style="margin:18px 0;padding:14px 16px;background:#f9f9f9;border-left:4px solid #667eea;">
+            <div><strong>From:</strong> <span th:text="${!#strings.isEmpty(fromEmail)} ? ${fromEmail} : ${productBrand}">sender</span></div>
+            <div th:unless="${#strings.isEmpty(recipientEmail)}"><strong>To:</strong> <span th:text="${recipientEmail}">recipient</span></div>
+            <div th:unless="${#strings.isEmpty(subject)}"><strong>Subject:</strong> <span th:text="${subject}">subject</span></div>
+            <th:block th:if="${detailRows != null}">
+                <div th:each="row : ${detailRows}"><strong th:text="${row.label} + ':'">Label:</strong> <span th:text="${row.value}">value</span></div>
+            </th:block>
+            <div th:unless="${#strings.isEmpty(reason)}"><strong>Reason:</strong> <span th:text="${reason}">reason</span></div>
+            <div th:if="${reportedAt != null}"><strong>Reported at:</strong> <span th:text="${reportedAt}">time</span></div>
+        </div>
 
-                <!-- Header: productBrand / platformBrand -->
-                <tr>
-                    <td style="background-color:#1d4ed8;padding:20px 28px;">
-                        <div style="font-size:20px;font-weight:bold;color:#ffffff;"
-                             th:text="${productBrand}">Product Name</div>
-                        <div style="font-size:12px;color:#bfdbfe;margin-top:4px;"
-                             th:if="${platformBrand != null and !#strings.isEmpty(platformBrand)}"
-                             th:text="'via ' + ${platformBrand}">via Platform</div>
-                    </td>
-                </tr>
+        <a th:unless="${#strings.isEmpty(appBaseUrl)}" th:href="${appBaseUrl}"
+           style="display:inline-block;padding:10px 24px;background:#667eea;color:#ffffff;text-decoration:none;border-radius:6px;">Open <span th:text="${productBrand}">app</span></a>
 
-                <!-- Title -->
-                <tr>
-                    <td style="padding:28px 28px 8px 28px;">
-                        <h1 style="margin:0;font-size:22px;line-height:1.3;color:#111827;"
-                            th:text="${title} ?: ${subject}">Notification title</h1>
-                        <div style="margin-top:6px;font-size:13px;color:#6b7280;"
-                             th:if="${subject != null and subject != title}"
-                             th:text="${subject}">Subject line</div>
-                    </td>
-                </tr>
-
-                <!-- From / To / Subject -->
-                <tr>
-                    <td style="padding:16px 28px 0 28px;">
-                        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"
-                               style="background-color:#f9fafb;border:1px solid #e5e7eb;border-radius:6px;border-collapse:separate;">
-                            <tr>
-                                <td style="padding:8px 14px 4px 14px;font-size:13px;color:#6b7280;width:70px;vertical-align:top;">From</td>
-                                <td style="padding:8px 14px 4px 14px;font-size:14px;color:#111827;vertical-align:top;">
-                                    <span th:text="${fromEmail != null and !#strings.isEmpty(fromEmail)} ? ${fromEmail} : ${productBrand}">sender@example.com</span>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td style="padding:4px 14px;font-size:13px;color:#6b7280;vertical-align:top;">To</td>
-                                <td style="padding:4px 14px;font-size:14px;color:#111827;vertical-align:top;"
-                                    th:text="${recipientEmail}">recipient@example.com</td>
-                            </tr>
-                            <tr>
-                                <td style="padding:4px 14px 8px 14px;font-size:13px;color:#6b7280;vertical-align:top;">Subject</td>
-                                <td style="padding:4px 14px 8px 14px;font-size:14px;color:#111827;font-weight:bold;vertical-align:top;"
-                                    th:text="${subject}">Subject line</td>
-                            </tr>
-                        </table>
-                    </td>
-                </tr>
-
-                <!-- Main message (resolved display message) -->
-                <tr>
-                    <td style="padding:12px 28px 0 28px;font-size:15px;line-height:1.6;">
-                        <p style="margin:0 0 12px 0;" th:text="${message}">Display message goes here.</p>
-
-                        <!-- Custom message, if different from the display message -->
-                        <p style="margin:0 0 12px 0;"
-                           th:if="${customMessage != null and !#strings.isEmpty(customMessage) and customMessage != message}"
-                           th:text="${customMessage}">Custom message.</p>
-
-                        <!-- Message body, if different from the above -->
-                        <p style="margin:0 0 12px 0;"
-                           th:if="${messageBody != null and !#strings.isEmpty(messageBody) and messageBody != message and messageBody != customMessage}"
-                           th:text="${messageBody}">Message body.</p>
-                    </td>
-                </tr>
-
-                <!-- Reason -->
-                <tr th:if="${reason != null and !#strings.isEmpty(reason)}">
-                    <td style="padding:8px 28px 0 28px;">
-                        <div style="background-color:#fef3c7;border-left:4px solid #f59e0b;padding:12px 14px;border-radius:4px;font-size:14px;line-height:1.5;">
-                            <strong>Reason:</strong>
-                            <span th:text="${reason}">Reason text</span>
-                        </div>
-                    </td>
-                </tr>
-
-                <!-- Detail rows -->
-                <tr th:if="${detailRows != null and !#lists.isEmpty(detailRows)}">
-                    <td style="padding:20px 28px 0 28px;">
-                        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"
-                               style="border:1px solid #e5e7eb;border-radius:6px;border-collapse:separate;">
-                            <tr th:each="row, stat : ${detailRows}">
-                                <td style="padding:10px 14px;font-size:13px;color:#6b7280;width:38%;vertical-align:top;"
-                                    th:style="'padding:10px 14px;font-size:13px;color:#6b7280;width:38%;vertical-align:top;' + (${stat.last} ? '' : 'border-bottom:1px solid #e5e7eb;')"
-                                    th:text="${row.label}">Label</td>
-                                <td style="padding:10px 14px;font-size:14px;color:#111827;vertical-align:top;"
-                                    th:style="'padding:10px 14px;font-size:14px;color:#111827;vertical-align:top;' + (${stat.last} ? '' : 'border-bottom:1px solid #e5e7eb;')"
-                                    th:text="${row.value}">Value</td>
-                            </tr>
-                        </table>
-                    </td>
-                </tr>
-
-                <!-- Report metadata -->
-                <tr>
-                    <td style="padding:20px 28px 0 28px;font-size:12px;color:#6b7280;line-height:1.6;">
-                        <div th:if="${reportedAt != null}">
-                            Reported at: <span th:text="${reportedAt}">2026-11-21 12:00 UTC</span>
-                        </div>
-                        <div th:if="${templateName != null}">
-                            Template: <span th:text="${templateName}">notification-email-full</span>
-                        </div>
-                    </td>
-                </tr>
-
-                <!-- Support / app link -->
-                <tr>
-                    <td style="padding:24px 28px 28px 28px;font-size:14px;line-height:1.6;">
-                        <a th:if="${appBaseUrl != null and !#strings.isEmpty(appBaseUrl)}"
-                           th:href="${appBaseUrl}" href="#"
-                           style="display:inline-block;background-color:#1d4ed8;color:#ffffff;text-decoration:none;padding:10px 20px;border-radius:6px;font-weight:bold;">
-                            Open <span th:text="${productBrand}">Product</span>
-                        </a>
-                        <p style="margin:16px 0 0 0;color:#4b5563;"
-                           th:if="${supportUrl != null}">
-                            Need help? Visit our
-                            <a th:href="${supportUrl}" href="#" style="color:#1d4ed8;">support page</a>.
-                        </p>
-                    </td>
-                </tr>
-
-                <!-- Footer -->
-                <tr>
-                    <td style="background-color:#f9fafb;border-top:1px solid #e5e7eb;padding:18px 28px;font-size:12px;color:#6b7280;line-height:1.6;">
-                        <div th:if="${recipientEmail != null}">
-                            This email was sent to
-                            <span style="color:#374151;" th:text="${recipientEmail}">user@example.com</span>.
-                        </div>
-                        <div style="margin-top:6px;">
-                            <a th:if="${privacyUrl != null}" th:href="${privacyUrl}" href="#"
-                               style="color:#6b7280;text-decoration:underline;">Privacy Policy</a>
-                            <span th:if="${privacyUrl != null and supportUrl != null}"> &middot; </span>
-                            <a th:if="${supportUrl != null}" th:href="${supportUrl}" href="#"
-                               style="color:#6b7280;text-decoration:underline;">Support</a>
-                        </div>
-                        <div style="margin-top:6px;">
-                            &copy; <span th:text="${copyrightYear}">2026</span>
-                            <span th:text="${productBrand}">Product</span>
-                            <span th:if="${platformBrand != null and !#strings.isEmpty(platformBrand)}">
-                                &middot; <span th:text="${platformBrand}">Platform</span>
-                            </span>
-                        </div>
-                    </td>
-                </tr>
-
-            </table>
-
-        </td>
-    </tr>
-</table>
+        <div style="margin-top:22px;padding-top:14px;border-top:1px solid #e5e7eb;font-size:12px;color:#6b7280;">
+            <div th:unless="${#strings.isEmpty(recipientEmail)}">This email was sent to <span th:text="${recipientEmail}">user</span>.</div>
+            <div>
+                <a th:unless="${#strings.isEmpty(supportUrl)}" th:href="${supportUrl}" style="color:#6b7280;margin-right:12px;">Support</a>
+                <a th:unless="${#strings.isEmpty(privacyUrl)}" th:href="${privacyUrl}" style="color:#6b7280;">Privacy policy</a>
+            </div>
+            <div>&copy; <span th:text="${copyrightYear}">2026</span> <span th:text="${productBrand}">Product</span>
+                <span th:unless="${#strings.isEmpty(platformBrand)}" th:text="'via ' + ${platformBrand}">via platform</span></div>
+        </div>
+    </div>
+</div>
 </body>
 </html>
